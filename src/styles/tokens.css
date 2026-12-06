@@ -1,0 +1,67 @@
+/* Design System Tokens — VAYAL Tamil Heritage Rice */
+
+:root {
+  /* Core Brand Palette */
+  --color-paddy-deep: #183d2b;
+  --color-forest: #28563b;
+  --color-rice-cream: #f7f2e7;
+  --color-warm-beige: #e9dcc4;
+  --color-terracotta: #a85c3b;
+  --color-harvest-gold: #d6a84b;
+  --color-text-dark: #252b23;
+
+  /* Extended Organic Neutrals & Tints */
+  --color-rice-ivory: #fbf8f1;
+  --color-paddy-night: #0f261b;
+  --color-forest-muted: #3c654d;
+  --color-text-muted: #555c52;
+  --color-text-light: #e9dcc4;
+  --color-border-subtle: rgba(37, 43, 35, 0.12);
+  --color-border-gold: rgba(214, 168, 75, 0.35);
+  --color-glass-dark: rgba(24, 61, 43, 0.86);
+  --color-glass-light: rgba(247, 242, 231, 0.92);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-tamil: 'Noto Sans Tamil', var(--font-sans);
+
+  /* Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.35rem;
+  --text-2xl: clamp(1.6rem, 2.5vw, 2.25rem);
+  --text-3xl: clamp(2.1rem, 3.6vw, 3.25rem);
+  --text-hero: clamp(2.65rem, 5.4vw, 4.9rem);
+
+  /* Spacing & Layout */
+  --container-max: 1320px;
+  --container-pad: clamp(1.25rem, 4vw, 3rem);
+  --section-pad: clamp(4.5rem, 8vw, 7.5rem);
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* Elevation & Shadows */
+  --shadow-soft: 0 10px 30px -10px rgba(24, 61, 43, 0.1);
+  --shadow-card: 0 18px 45px -16px rgba(24, 61, 43, 0.16);
+  --shadow-float: 0 28px 65px -18px rgba(15, 38, 27, 0.28);
+  --shadow-gold-glow: 0 0 0 1px rgba(214, 168, 75, 0.4), 0 16px 36px -12px rgba(214, 168, 75, 0.25);
+
+  /* Motion Curves */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-gentle: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Z-index layers */
+  --z-base: 1;
+  --z-overlay: 20;
+  --z-navbar: 50;
+  --z-drawer: 80;
+  --z-loader: 100;
+}
+

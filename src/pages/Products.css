@@ -1,0 +1,125 @@
+.products-hero {
+  padding-block: 8.5rem 4rem;
+  background: radial-gradient(circle at 80% 10%, rgba(214, 168, 75, 0.16), transparent 48%),
+    linear-gradient(145deg, var(--color-paddy-deep) 0%, var(--color-paddy-night) 100%);
+  color: var(--color-rice-cream);
+}
+
+.products-hero__inner {
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.products-hero__title {
+  font-size: var(--text-3xl);
+}
+
+.products-hero__desc {
+  color: rgba(233, 220, 196, 0.88);
+  font-size: 1.05rem;
+}
+
+.products-hero__note {
+  font-size: 0.78rem;
+  color: rgba(214, 168, 75, 0.86);
+}
+
+.products-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.products-search {
+  flex: 1;
+  min-width: 260px;
+  max-width: 480px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.products-search__icon {
+  position: absolute;
+  left: 1rem;
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.products-search input {
+  width: 100%;
+  padding: 0.78rem 2.5rem 0.78rem 2.75rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(24, 61, 43, 0.18);
+  background: var(--color-rice-ivory);
+  font-size: 0.92rem;
+}
+
+.products-search__clear {
+  position: absolute;
+  right: 0.85rem;
+  color: var(--color-text-muted);
+  padding: 4px;
+}
+
+.products-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 1rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-rice-ivory);
+  border: 1px solid rgba(24, 61, 43, 0.18);
+  color: var(--color-paddy-deep);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.products-sort select {
+  border: none;
+  background: transparent;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.products-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2.25rem;
+}
+
+.products-empty {
+  text-align: center;
+  padding: 4rem 1.5rem;
+  border-radius: var(--radius-lg);
+  background: var(--color-rice-ivory);
+  border: 1px solid var(--color-border-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.products-empty h3 {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  color: var(--color-paddy-deep);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+

@@ -1,0 +1,1 @@
+import{r as a}from"./router-BV7zboo5.js";function s(){const[o,t]=a.useState(!0);return a.useEffect(()=>{try{const e=document.createElement("canvas"),r=e.getContext("webgl2",{failIfMajorPerformanceCaveat:!1})||e.getContext("webgl",{failIfMajorPerformanceCaveat:!1})||e.getContext("experimental-webgl");t(!!r)}catch{t(!1)}},[]),o}export{s as u};
