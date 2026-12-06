@@ -278,6 +278,20 @@
     text-align: left;
   }
 
+  .cart-item__qty button {
+    min-width: 32px;
+    min-height: 32px;
+  }
+
+  .cart-summary-card,
+  .cart-checkout-form {
+    padding: 1.25rem 1.05rem;
+  }
+
+  .cart-items-panel__footer .btn {
+    width: 100%;
+  }
+
   .cart-form-grid {
     grid-template-columns: 1fr;
   }

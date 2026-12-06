@@ -123,3 +123,19 @@
   border: 0;
 }
 
+@media (max-width: 560px) {
+  .products-hero {
+    padding-block: 7rem 3rem;
+  }
+
+  .products-search {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .products-sort {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+

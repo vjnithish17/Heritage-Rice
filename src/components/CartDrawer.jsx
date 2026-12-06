@@ -113,72 +113,75 @@ export default function CartDrawer() {
                 </div>
               ) : (
                 <ul className="cart-drawer__list">
-                  {items.map((item) => (
-                    <motion.li
-                      layout
-                      key={item.key}
-                      className="cart-drawer__item"
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, x: 30 }}
-                    >
-                      <Link
-                        to={`/products/${item.slug}`}
-                        onClick={closeDrawer}
-                        className="cart-drawer__thumb"
+                  <AnimatePresence initial={false} mode="popLayout">
+                    {items.map((item) => (
+                      <motion.li
+                        layout
+                        key={item.key}
+                        className="cart-drawer__item"
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 14, scale: 0.96 }}
+                        transition={{ duration: 0.25 }}
                       >
-                        <img src={item.image} alt={item.name} />
-                      </Link>
+                        <Link
+                          to={`/products/${item.slug}`}
+                          onClick={closeDrawer}
+                          className="cart-drawer__thumb"
+                        >
+                          <img src={item.image} alt={item.name} />
+                        </Link>
 
-                      <div className="cart-drawer__info">
-                        <div className="cart-drawer__row">
-                          <Link
-                            to={`/products/${item.slug}`}
-                            onClick={closeDrawer}
-                            className="cart-drawer__name"
-                          >
-                            {item.name}
-                          </Link>
-                          <button
-                            type="button"
-                            className="cart-drawer__remove"
-                            onClick={() => removeItem(item.key)}
-                            aria-label={`Remove ${item.name} (${item.weight})`}
-                          >
-                            <Trash2 size={15} />
-                          </button>
-                        </div>
-
-                        <p className="cart-drawer__meta">
-                          <span className="tamil-script">{item.tamilName}</span> · Pack: {item.weight}
-                        </p>
-
-                        <div className="cart-drawer__row cart-drawer__controls-row">
-                          <div className="cart-drawer__qty">
+                        <div className="cart-drawer__info">
+                          <div className="cart-drawer__row">
+                            <Link
+                              to={`/products/${item.slug}`}
+                              onClick={closeDrawer}
+                              className="cart-drawer__name"
+                            >
+                              {item.name}
+                            </Link>
                             <button
                               type="button"
-                              onClick={() => updateQuantity(item.key, item.quantity - 1)}
-                              aria-label="Decrease quantity"
+                              className="cart-drawer__remove"
+                              onClick={() => removeItem(item.key)}
+                              aria-label={`Remove ${item.name} (${item.weight})`}
                             >
-                              <Minus size={14} />
-                            </button>
-                            <span>{item.quantity}</span>
-                            <button
-                              type="button"
-                              onClick={() => updateQuantity(item.key, item.quantity + 1)}
-                              aria-label="Increase quantity"
-                            >
-                              <Plus size={14} />
+                              <Trash2 size={15} />
                             </button>
                           </div>
 
-                          <span className="cart-drawer__price">
-                            {format(item.unitPriceInr * item.quantity)}
-                          </span>
+                          <p className="cart-drawer__meta">
+                            <span className="tamil-script">{item.tamilName}</span> · Pack: {item.weight}
+                          </p>
+
+                          <div className="cart-drawer__row cart-drawer__controls-row">
+                            <div className="cart-drawer__qty">
+                              <button
+                                type="button"
+                                onClick={() => updateQuantity(item.key, item.quantity - 1)}
+                                aria-label="Decrease quantity"
+                              >
+                                <Minus size={14} />
+                              </button>
+                              <span>{item.quantity}</span>
+                              <button
+                                type="button"
+                                onClick={() => updateQuantity(item.key, item.quantity + 1)}
+                                aria-label="Increase quantity"
+                              >
+                                <Plus size={14} />
+                              </button>
+                            </div>
+
+                            <span className="cart-drawer__price">
+                              {format(item.unitPriceInr * item.quantity)}
+                            </span>
+                          </div>
                         </div>
-                      </div>
-                    </motion.li>
-                  ))}
+                      </motion.li>
+                    ))}
+                  </AnimatePresence>
                 </ul>
               )}
             </div>

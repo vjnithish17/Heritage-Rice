@@ -255,3 +255,22 @@
   width: 100%;
 }
 
+@media (max-width: 420px) {
+  .cart-drawer__header,
+  .cart-drawer__shipping-bar,
+  .cart-drawer__body,
+  .cart-drawer__footer {
+    padding-inline: 1rem;
+  }
+
+  .cart-drawer__thumb {
+    width: 64px;
+    height: 64px;
+  }
+
+  .cart-drawer__qty button {
+    width: 28px;
+    height: 28px;
+  }
+}
+

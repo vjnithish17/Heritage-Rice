@@ -554,7 +554,15 @@
 
   .brand-story__caption-card {
     left: 1rem;
+    right: 1rem;
     bottom: 1rem;
+    max-width: calc(100% - 2rem);
+  }
+}
+
+@media (max-width: 820px) {
+  .why-choose__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -572,5 +580,28 @@
   .brand-story__stats {
     grid-template-columns: 1fr;
     gap: 0.9rem;
+  }
+
+  .trust-banner {
+    padding: 1.35rem 1.15rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .collection-companion-strip {
+    padding: 1rem;
+  }
+
+  .brand-story__actions,
+  .village-heritage__actions,
+  .harvest-cta__actions {
+    width: 100%;
+  }
+
+  .brand-story__actions .btn,
+  .village-heritage__actions .btn,
+  .harvest-cta__actions .btn,
+  .farming-story__cta {
+    width: 100%;
   }
 }

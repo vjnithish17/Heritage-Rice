@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, Compass, Leaf, SunMedium, Warehouse } from 'lucide-react';
 import FarmingImage from '../components/FarmingImage';
+import AnimatedCounter from '../components/AnimatedCounter';
 import { usePageTitle } from '../hooks/usePageTitle';
 
 const HeritageGrainsCanvas = lazy(() => import('../components/three/HeritageGrainsCanvas'));
@@ -11,6 +12,33 @@ import storyHarvestImg from '../assets/images/village-story-harvest.jpg';
 import millingStorageImg from '../assets/images/rice-milling-storage.jpg';
 import farmingWideImg from '../assets/images/village-farming-wide.jpg';
 import './About.css';
+
+const ABOUT_STATS = [
+  {
+    target: 25,
+    suffix: '+',
+    label: 'Traditional Rice Varieties',
+    detail: 'Heirloom samba, red, black, and white landraces catalogued across delta clusters.',
+  },
+  {
+    target: 100,
+    suffix: '+',
+    label: 'Happy Customers',
+    detail: 'Families cooking traditional Tamil meals with authentic village harvests.',
+  },
+  {
+    target: 10,
+    suffix: '+',
+    label: 'Years of Heritage',
+    detail: 'Seasonal seed stewardship, courtyard sun-drying, and small-batch milling craft.',
+  },
+  {
+    target: 50,
+    suffix: '+',
+    label: 'Farming Families',
+    detail: 'Regional grower households keeping classic Tamil paddy varieties thriving.',
+  },
+];
 
 const PILLARS = [
   {
@@ -116,6 +144,36 @@ export default function About() {
               captionTamil="களத்து முற்றம்"
               captionTitle="Traditional sun-drying and brass-measure sorting."
             />
+          </div>
+        </div>
+      </section>
+
+      <section className="section about-stats-section">
+        <div className="container">
+          <div className="about-stats-header">
+            <span className="eyebrow eyebrow--gold">
+              <span className="tamil-script">நமது பாரம்பரிய மைல்கற்கள்</span> · Village Footprint
+            </span>
+            <h2 className="display-heading display-heading--light about-stats-title">
+              Rooted in Community, Measured by Trust
+            </h2>
+            <p className="about-stats-note">
+              Sample showcase figures representing VAYAL&apos;s village heritage network until final
+              client audit.
+            </p>
+          </div>
+
+          <div className="about-stats__grid">
+            {ABOUT_STATS.map((stat, idx) => (
+              <AnimatedCounter
+                key={stat.label}
+                target={stat.target}
+                suffix={stat.suffix}
+                label={stat.label}
+                detail={stat.detail}
+                delay={idx * 0.08}
+              />
+            ))}
           </div>
         </div>
       </section>

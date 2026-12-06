@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CurrencyProvider } from './context/CurrencyContext';
+import { ToastProvider } from './context/ToastContext';
 import { CartProvider } from './context/CartContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -69,16 +70,18 @@ function AnimatedRoutes() {
 export default function App() {
   return (
     <CurrencyProvider>
-      <CartProvider>
-        <BrowserRouter>
-          <LoadingScreen />
-          <ScrollManager />
-          <Navbar />
-          <AnimatedRoutes />
-          <CartDrawer />
-          <Footer />
-        </BrowserRouter>
-      </CartProvider>
+      <ToastProvider>
+        <CartProvider>
+          <BrowserRouter>
+            <LoadingScreen />
+            <ScrollManager />
+            <Navbar />
+            <AnimatedRoutes />
+            <CartDrawer />
+            <Footer />
+          </BrowserRouter>
+        </CartProvider>
+      </ToastProvider>
     </CurrencyProvider>
   );
 }

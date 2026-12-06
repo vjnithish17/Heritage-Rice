@@ -73,8 +73,9 @@ export default function ProductDetails() {
     setZoomOrigin({ x, y });
   };
 
-  const handleAddToCart = () => {
-    addItem(product, selectedWeight, quantity, { openDrawer: true });
+  const handleAddToCart = (e) => {
+    const sourceRect = e?.currentTarget?.getBoundingClientRect?.() || null;
+    addItem(product, selectedWeight, quantity, { openDrawer: true, sourceRect });
     setAddedFeedback(true);
     setTimeout(() => setAddedFeedback(false), 1800);
   };

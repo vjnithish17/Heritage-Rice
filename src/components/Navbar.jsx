@@ -71,11 +71,13 @@ export default function Navbar() {
             <CurrencySwitcher variant={scrolled || !isTransparentHeroPage ? 'dark' : 'light'} />
           </div>
 
-          <button
+          <motion.button
             type="button"
+            data-cart-target="navbar"
             className="navbar__cart-btn"
             onClick={openDrawer}
             aria-label={`Open shopping cart (${itemCount} items)`}
+            whileTap={{ scale: 0.96 }}
           >
             <ShoppingBag size={19} strokeWidth={1.8} />
             <span className="navbar__cart-label">Cart</span>
@@ -91,7 +93,7 @@ export default function Navbar() {
                 {itemCount}
               </motion.span>
             </AnimatePresence>
-          </button>
+          </motion.button>
 
           <button
             type="button"

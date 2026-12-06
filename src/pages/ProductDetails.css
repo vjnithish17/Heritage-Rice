@@ -530,5 +530,31 @@
   .pd-cooking-cards {
     grid-template-columns: 1fr;
   }
+
+  .pd-tabs-section {
+    margin-top: 3rem;
+    padding: 1.25rem 1.05rem;
+  }
+
+  .pd-add-btn,
+  .pd-buy-btn {
+    min-width: 0;
+    flex-basis: 100%;
+  }
+
+  .pd-qty {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 380px) {
+  .pd-gallery__thumbs {
+    gap: 0.45rem;
+  }
+
+  .pd-nutri-cell strong {
+    font-size: 1.32rem;
+  }
 }
 

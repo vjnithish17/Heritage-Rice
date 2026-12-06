@@ -104,19 +104,21 @@
 
 @media (max-width: 520px) {
   .brand-logo--navbar {
-    gap: 0.55rem;
+    gap: 0.52rem;
   }
 
   .brand-logo--navbar .brand-logo__img {
-    width: 42px;
-    height: 42px;
+    width: 38px;
+    height: 38px;
   }
 
   .brand-logo--navbar .brand-logo__name {
-    font-size: 1.25rem;
+    font-size: 1.18rem;
   }
 
   .brand-logo--navbar .brand-logo__sub {
     font-size: 0.56rem;
+    max-width: 158px;
+    line-height: 1.22;
   }
 }

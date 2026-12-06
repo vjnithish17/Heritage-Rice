@@ -111,6 +111,84 @@
   font-weight: 500;
 }
 
+/* Animated Heritage Statistics */
+.about-stats-section {
+  background: radial-gradient(circle at 82% 18%, rgba(214, 168, 75, 0.16), transparent 46%),
+    linear-gradient(155deg, var(--color-paddy-deep) 0%, var(--color-paddy-night) 100%);
+  color: var(--color-rice-cream);
+}
+
+.about-stats-header {
+  text-align: center;
+  max-width: 660px;
+  margin-inline: auto;
+  margin-bottom: 2.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.about-stats-title {
+  font-size: var(--text-3xl);
+}
+
+.about-stats-note {
+  font-size: 0.84rem;
+  color: rgba(233, 220, 196, 0.76);
+}
+
+.about-stats__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.about-stat-card {
+  padding: 2rem 1.45rem;
+  border-radius: var(--radius-lg);
+  background: rgba(247, 242, 231, 0.06);
+  border: 1px solid rgba(214, 168, 75, 0.28);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  text-align: center;
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.45);
+}
+
+.about-stat-card__value {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.1rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4.2vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-harvest-gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.about-stat-card__suffix {
+  font-size: 0.72em;
+  color: var(--color-rice-cream);
+}
+
+.about-stat-card__label {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--color-rice-cream);
+  margin-top: 0.2rem;
+}
+
+.about-stat-card__detail {
+  font-size: 0.85rem;
+  color: rgba(233, 220, 196, 0.8);
+  line-height: 1.55;
+}
+
 .about-pillars {
   background: var(--color-warm-beige);
 }
@@ -150,6 +228,12 @@
   gap: 1rem;
 }
 
+@media (max-width: 1024px) {
+  .about-stats__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 960px) {
   .about-split {
     grid-template-columns: 1fr;
@@ -162,6 +246,16 @@
 
 @media (max-width: 560px) {
   .about-pillars__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-hero {
+    padding-block: 7.5rem 3.5rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .about-stats__grid {
     grid-template-columns: 1fr;
   }
 }

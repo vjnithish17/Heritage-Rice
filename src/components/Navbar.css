@@ -183,7 +183,17 @@
   font-weight: 600;
 }
 
-@media (max-width: 980px) {
+@media (max-width: 1180px) {
+  .navbar__inner {
+    gap: 1rem;
+  }
+
+  .navbar__links {
+    gap: 1.2rem;
+  }
+}
+
+@media (max-width: 1040px) {
   .navbar__links,
   .navbar__currency-desktop {
     display: none;
@@ -193,10 +203,21 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    min-width: 40px;
+    min-height: 40px;
   }
 }
 
 @media (max-width: 520px) {
+  .navbar__actions {
+    gap: 0.45rem;
+  }
+
+  .navbar__cart-btn {
+    padding: 0.42rem 0.68rem;
+    min-height: 40px;
+  }
+
   .navbar__cart-label {
     display: none;
   }

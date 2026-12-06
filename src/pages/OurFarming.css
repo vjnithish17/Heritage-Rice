@@ -597,3 +597,37 @@
   }
 }
 
+@media (max-width: 480px) {
+  .farming-hero {
+    min-height: 82svh;
+    padding-block: 6.5rem 3.5rem;
+  }
+
+  .farming-timeline__spine {
+    left: 16px;
+  }
+
+  .timeline-item {
+    padding-left: 2.75rem;
+    gap: 1rem;
+  }
+
+  .timeline-item__marker {
+    left: 16px;
+    width: 32px;
+    height: 32px;
+  }
+
+  .timeline-item__marker span {
+    font-size: 0.95rem;
+  }
+
+  .timeline-item__content {
+    padding: 1.15rem 1.05rem;
+  }
+
+  .timeline-item__title {
+    font-size: 1.5rem;
+  }
+}
+

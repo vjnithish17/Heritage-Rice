@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, CheckCircle2, Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useCurrency } from '../context/CurrencyContext';
@@ -50,7 +50,7 @@ export default function Cart() {
       totalDisplay: format(totalInr),
       itemCount: items.reduce((sum, i) => sum + i.quantity, 0),
     });
-    clearCart();
+    clearCart({ silent: true });
   };
 
   if (orderPlaced) {
@@ -118,56 +118,66 @@ export default function Cart() {
             {/* LEFT: CART ITEMS */}
             <div className="cart-items-panel">
               <ul className="cart-list">
-                {items.map((item) => (
-                  <li key={item.key} className="cart-item">
-                    <Link to={`/products/${item.slug}`} className="cart-item__img-wrap">
-                      <img src={item.image} alt={item.name} />
-                    </Link>
-
-                    <div className="cart-item__details">
-                      <p className="cart-item__tamil tamil-script">{item.tamilName}</p>
-                      <Link to={`/products/${item.slug}`} className="cart-item__name">
-                        {item.name}
+                <AnimatePresence initial={false} mode="popLayout">
+                  {items.map((item) => (
+                    <motion.li
+                      layout
+                      key={item.key}
+                      className="cart-item"
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 14, scale: 0.97 }}
+                      transition={{ duration: 0.25 }}
+                    >
+                      <Link to={`/products/${item.slug}`} className="cart-item__img-wrap">
+                        <img src={item.image} alt={item.name} />
                       </Link>
-                      <p className="cart-item__meta">
-                        Pack: <strong>{item.weight}</strong> · Unit: {format(item.unitPriceInr)}
-                      </p>
-                    </div>
 
-                    <div className="cart-item__qty">
-                      <button
-                        type="button"
-                        onClick={() => updateQuantity(item.key, item.quantity - 1)}
-                        aria-label="Decrease quantity"
-                      >
-                        <Minus size={15} />
-                      </button>
-                      <span>{item.quantity}</span>
-                      <button
-                        type="button"
-                        onClick={() => updateQuantity(item.key, item.quantity + 1)}
-                        aria-label="Increase quantity"
-                      >
-                        <Plus size={15} />
-                      </button>
-                    </div>
+                      <div className="cart-item__details">
+                        <p className="cart-item__tamil tamil-script">{item.tamilName}</p>
+                        <Link to={`/products/${item.slug}`} className="cart-item__name">
+                          {item.name}
+                        </Link>
+                        <p className="cart-item__meta">
+                          Pack: <strong>{item.weight}</strong> · Unit: {format(item.unitPriceInr)}
+                        </p>
+                      </div>
 
-                    <div className="cart-item__right">
-                      <span className="cart-item__line-total">
-                        {format(item.unitPriceInr * item.quantity)}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => removeItem(item.key)}
-                        className="cart-item__remove"
-                        aria-label={`Remove ${item.name}`}
-                      >
-                        <Trash2 size={16} />
-                        <span>Remove</span>
-                      </button>
-                    </div>
-                  </li>
-                ))}
+                      <div className="cart-item__qty">
+                        <button
+                          type="button"
+                          onClick={() => updateQuantity(item.key, item.quantity - 1)}
+                          aria-label="Decrease quantity"
+                        >
+                          <Minus size={15} />
+                        </button>
+                        <span>{item.quantity}</span>
+                        <button
+                          type="button"
+                          onClick={() => updateQuantity(item.key, item.quantity + 1)}
+                          aria-label="Increase quantity"
+                        >
+                          <Plus size={15} />
+                        </button>
+                      </div>
+
+                      <div className="cart-item__right">
+                        <span className="cart-item__line-total">
+                          {format(item.unitPriceInr * item.quantity)}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => removeItem(item.key)}
+                          className="cart-item__remove"
+                          aria-label={`Remove ${item.name}`}
+                        >
+                          <Trash2 size={16} />
+                          <span>Remove</span>
+                        </button>
+                      </div>
+                    </motion.li>
+                  ))}
+                </AnimatePresence>
               </ul>
 
               <div className="cart-items-panel__footer">
@@ -175,7 +185,7 @@ export default function Cart() {
                   <ArrowLeft size={16} />
                   <span>Add More Rice Varieties</span>
                 </Link>
-                <button type="button" onClick={clearCart} className="cart-clear-btn">
+                <button type="button" onClick={() => clearCart()} className="cart-clear-btn">
                   Clear Basket
                 </button>
               </div>

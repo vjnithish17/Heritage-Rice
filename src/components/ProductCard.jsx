@@ -46,7 +46,8 @@ export default function ProductCard({ product, index = 0 }) {
   const handleQuickAdd = (e) => {
     e.preventDefault();
     e.stopPropagation();
-    addItem(product, defaultWeight, 1, { openDrawer: true });
+    const sourceRect = e.currentTarget.getBoundingClientRect();
+    addItem(product, defaultWeight, 1, { openDrawer: true, sourceRect });
     setJustAdded(true);
     setTimeout(() => setJustAdded(false), 1400);
   };

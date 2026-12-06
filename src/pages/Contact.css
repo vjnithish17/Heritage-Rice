@@ -160,3 +160,15 @@
   }
 }
 
+@media (max-width: 520px) {
+  .contact-hero {
+    padding-block: 7rem 3rem;
+  }
+
+  .contact-card,
+  .contact-policy-card,
+  .contact-form-card {
+    padding: 1.25rem 1.05rem;
+  }
+}
+
