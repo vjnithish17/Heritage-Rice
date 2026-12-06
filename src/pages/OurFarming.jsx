@@ -18,6 +18,7 @@ import FarmingImage from '../components/FarmingImage';
 import { PRODUCTS } from '../data/products';
 import { useCurrency } from '../context/CurrencyContext';
 import { useReducedMotionPref } from '../hooks/useReducedMotionPref';
+import { usePageTitle } from '../hooks/usePageTitle';
 import { EDITORIAL_EASE, fadeInUp } from '../animations/variants';
 
 import farmingWideImg from '../assets/images/village-farming-wide.jpg';
@@ -157,6 +158,7 @@ const FARM_TO_HOME_STEPS = [
 ];
 
 export default function OurFarming() {
+  usePageTitle('Our Farming | VAYAL');
   const pageRef = useRef(null);
   const heroBgRef = useRef(null);
   const prefersReduced = useReducedMotionPref();

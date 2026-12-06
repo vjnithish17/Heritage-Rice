@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Instagram, Mail, MapPin, Phone, Youtube } from 'lucide-react';
 import CurrencySwitcher from './CurrencySwitcher';
+import BrandLogo from './BrandLogo';
 import './Footer.css';
 
 export default function Footer() {
@@ -11,9 +12,8 @@ export default function Footer() {
       <div className="container">
         <div className="footer__top">
           <div className="footer__brand-col">
-            <Link to="/" className="footer__brand">
-              <span className="footer__logo">VAYAL</span>
-              <span className="footer__tamil tamil-script">வயல் · தமிழ் மரபு அரிசி</span>
+            <Link to="/" className="footer__brand" aria-label="VAYAL Home">
+              <BrandLogo variant="footer" />
             </Link>
             <p className="footer__mission">
               Bringing hand-harvested heritage rice varieties directly from traditional Tamil Nadu
@@ -88,7 +88,7 @@ export default function Footer() {
 
         <div className="footer__bottom">
           <p className="footer__copy">
-            &copy; {year} VAYAL Heritage Grains. All rights reserved. Sample storefront demonstration.
+            &copy; {year} VAYAL | Traditional Tamil Village Heritage Rice. All rights reserved. Sample storefront demonstration.
           </p>
           <div className="footer__policies">
             <Link to="/about#sourcing-standards">Sourcing Standards</Link>

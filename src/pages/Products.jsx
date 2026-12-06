@@ -4,10 +4,12 @@ import { Search, SlidersHorizontal, X } from 'lucide-react';
 import ProductCard from '../components/ProductCard';
 import { PRODUCTS, RICE_CATEGORIES, getStartingPriceInr } from '../data/products';
 import { useCurrency } from '../context/CurrencyContext';
+import { usePageTitle } from '../hooks/usePageTitle';
 import { EDITORIAL_EASE } from '../animations/variants';
 import './Products.css';
 
 export default function Products() {
+  usePageTitle('Rice Collection | VAYAL');
   const [search, setSearch] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All Varieties');
   const [sortBy, setSortBy] = useState('featured');

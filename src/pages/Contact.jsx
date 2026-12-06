@@ -2,9 +2,11 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { CheckCircle2, Clock, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { EDITORIAL_EASE } from '../animations/variants';
+import { usePageTitle } from '../hooks/usePageTitle';
 import './Contact.css';
 
 export default function Contact() {
+  usePageTitle('Contact | VAYAL');
   const [form, setForm] = useState({
     name: '',
     email: '',

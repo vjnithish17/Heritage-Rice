@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, ShoppingBag, X } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import CurrencySwitcher from './CurrencySwitcher';
+import BrandLogo from './BrandLogo';
 import './Navbar.css';
 
 export default function Navbar() {
@@ -43,23 +44,8 @@ export default function Navbar() {
   return (
     <header className={navClasses}>
       <div className="container navbar__inner">
-        <Link to="/" className="navbar__brand" aria-label="VAYAL Home">
-          <span className="navbar__crest" aria-hidden="true">
-            <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
-              <circle cx="18" cy="18" r="16.5" stroke="currentColor" strokeOpacity="0.45" />
-              <path
-                d="M18 28V9M18 23.5C13.5 22.3 11 18.2 11.6 13.8C15 14.4 17.5 17.8 18 23.5ZM18 19C22.5 17.8 25 13.7 24.4 9.3C21 9.9 18.5 13.3 18 19Z"
-                stroke="#D6A84B"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </span>
-          <span className="navbar__brand-text">
-            <span className="navbar__logo">VAYAL</span>
-            <span className="navbar__sub tamil-script">வயல் · Heritage Rice</span>
-          </span>
+        <Link to="/" className="navbar__brand" aria-label="VAYAL | Traditional Tamil Village Heritage Rice">
+          <BrandLogo variant="navbar" />
         </Link>
 
         <nav className="navbar__links" aria-label="Main navigation">

@@ -18,6 +18,7 @@ import { PRODUCTS, getProductBySlug } from '../data/products';
 import { useCurrency } from '../context/CurrencyContext';
 import { useCart } from '../context/CartContext';
 import ProductCard from '../components/ProductCard';
+import { usePageTitle } from '../hooks/usePageTitle';
 import { EDITORIAL_EASE } from '../animations/variants';
 import './ProductDetails.css';
 
@@ -25,6 +26,7 @@ export default function ProductDetails() {
   const { slug } = useParams();
   const navigate = useNavigate();
   const product = getProductBySlug(slug);
+  usePageTitle(product ? `${product.name} | VAYAL` : 'Variety Not Found | VAYAL');
   const { format, exchangeNote } = useCurrency();
   const { addItem } = useCart();
 

@@ -71,7 +71,7 @@ export default function Hero() {
       ref={sectionRef}
       className="hero"
       onPointerMove={handlePointerMove}
-      aria-label="VAYAL Traditional Tamil Village Rice"
+      aria-label="VAYAL | Traditional Tamil Village Heritage Rice"
     >
       {/* Background Photo Layer */}
       <div ref={bgRef} className="hero__bg-wrap">

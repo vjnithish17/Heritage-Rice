@@ -19,6 +19,7 @@ import ProductGrid from '../components/ProductGrid';
 import FarmingImage from '../components/FarmingImage';
 import { PRODUCTS } from '../data/products';
 import { useReducedMotionPref } from '../hooks/useReducedMotionPref';
+import { usePageTitle } from '../hooks/usePageTitle';
 import { EDITORIAL_EASE, fadeInUp } from '../animations/variants';
 import storyHarvestImg from '../assets/images/village-story-harvest.jpg';
 import farmingWideImg from '../assets/images/village-farming-wide.jpg';
@@ -109,6 +110,7 @@ const TRUST_GUARANTEES = [
 ];
 
 export default function Home() {
+  usePageTitle('VAYAL | Traditional Tamil Village Heritage Rice');
   const [activeStage, setActiveStage] = useState(0);
   const homeRef = useRef(null);
   const farmingBgRef = useRef(null);

@@ -1,0 +1,122 @@
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.72rem;
+  flex-shrink: 0;
+}
+
+.brand-logo__img {
+  display: block;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  flex-shrink: 0;
+}
+
+.brand-logo__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.12;
+  text-align: left;
+}
+
+.brand-logo__name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: inherit;
+}
+
+.brand-logo__sub {
+  letter-spacing: 0.04em;
+  opacity: 0.85;
+}
+
+/* Navbar size */
+.brand-logo--navbar .brand-logo__img {
+  width: 50px;
+  height: 50px;
+}
+
+.brand-logo--navbar .brand-logo__name {
+  font-size: 1.5rem;
+  letter-spacing: 0.18em;
+}
+
+.brand-logo--navbar .brand-logo__sub {
+  font-size: 0.64rem;
+  letter-spacing: 0.04em;
+}
+
+/* Footer size */
+.brand-logo--footer {
+  gap: 0.9rem;
+}
+
+.brand-logo--footer .brand-logo__img {
+  width: 68px;
+  height: 68px;
+}
+
+.brand-logo--footer .brand-logo__name {
+  font-size: 1.9rem;
+  letter-spacing: 0.2em;
+  color: var(--color-rice-cream);
+}
+
+.brand-logo--footer .brand-logo__sub {
+  font-size: 0.76rem;
+  color: var(--color-harvest-gold);
+  opacity: 1;
+}
+
+/* Loading Screen size */
+.brand-logo--loader {
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.brand-logo--loader .brand-logo__img {
+  width: 124px;
+  height: 124px;
+}
+
+.brand-logo--loader .brand-logo__text {
+  align-items: center;
+  text-align: center;
+  gap: 0.2rem;
+}
+
+.brand-logo--loader .brand-logo__name {
+  font-size: 2.35rem;
+  letter-spacing: 0.28em;
+  text-indent: 0.28em;
+  color: var(--color-rice-cream);
+}
+
+.brand-logo--loader .brand-logo__sub {
+  font-size: 0.84rem;
+  color: var(--color-harvest-gold);
+  opacity: 1;
+}
+
+@media (max-width: 520px) {
+  .brand-logo--navbar {
+    gap: 0.55rem;
+  }
+
+  .brand-logo--navbar .brand-logo__img {
+    width: 42px;
+    height: 42px;
+  }
+
+  .brand-logo--navbar .brand-logo__name {
+    font-size: 1.25rem;
+  }
+
+  .brand-logo--navbar .brand-logo__sub {
+    font-size: 0.56rem;
+  }
+}

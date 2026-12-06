@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, Compass, Leaf, SunMedium, Warehouse } from 'lucide-react';
 import FarmingImage from '../components/FarmingImage';
+import { usePageTitle } from '../hooks/usePageTitle';
 
 const HeritageGrainsCanvas = lazy(() => import('../components/three/HeritageGrainsCanvas'));
 import { EDITORIAL_EASE, fadeInUp } from '../animations/variants';
@@ -35,6 +36,7 @@ const PILLARS = [
 ];
 
 export default function About() {
+  usePageTitle('Our Story | VAYAL');
   return (
     <div className="about-page">
       <section className="about-hero">

@@ -5,10 +5,12 @@ import { ArrowLeft, CheckCircle2, Minus, Plus, ShoppingBag, Trash2 } from 'lucid
 import { useCart } from '../context/CartContext';
 import { useCurrency } from '../context/CurrencyContext';
 import CurrencySwitcher from '../components/CurrencySwitcher';
+import { usePageTitle } from '../hooks/usePageTitle';
 import { EDITORIAL_EASE } from '../animations/variants';
 import './Cart.css';
 
 export default function Cart() {
+  usePageTitle('Shopping Cart | VAYAL');
   const {
     items,
     subtotalInr,
